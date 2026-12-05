@@ -1,0 +1,72 @@
+﻿<Window x:Class="prak7_TRPO_Vysotskiy.Electric"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:prak7_TRPO_Vysotskiy"
+        xmlns:converters="clr-namespace:prak7_TRPO_Vysotskiy.Converters"
+        xmlns:models="clr-namespace:prak7_TRPO_Vysotskiy.Models"
+        mc:Ignorable="d"
+        Title="Electric" Height="550" Width="800">
+    <Window.Resources>
+        <models:ElectricityUsage x:Key="electricUsage"/>
+        <models:Product x:Key="product"/>
+        <converters:BenefitConverter x:Key="benefitConverter"/>
+        <converters:BenefitColorConverter x:Key="benefitColorConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="10">
+
+                <TextBlock Text="Редактирование данных" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                <Label Content="Адрес:"/>
+                <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+                <Label Content="Потребление (кВт-ч):"/>
+                <TextBox Text="{Binding Consumption, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+                <Label Content="Тариф (руб. за кВт-ч):"/>
+                <TextBox Text="{Binding Rate, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+                <Label Content="Льгота (в %):"/>
+                <TextBox Text="{Binding Benefit, Converter={StaticResource benefitConverter}, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="10">
+
+                <TextBlock Text="Карточка электроэнергии" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                <Label Content="Адрес:"/>
+                <TextBlock Text="{Binding Address}" FontSize="16" Margin="5"/>
+
+                <Label Content="Потребление:"/>
+                <TextBlock Text="{Binding Consumption, StringFormat={}{0:N1} кВт-ч, ConverterCulture=ru-RU}" FontSize="16" Margin="5"/>
+
+                <Label Content="Тариф:"/>
+                <TextBlock Text="{Binding Rate, StringFormat={}{0:C2}, ConverterCulture=ru-RU}" FontSize="16" Margin="5"/>
+
+                <Label Content="Льгота:"/>
+                <TextBlock Text="{Binding Benefit, StringFormat={}{0:P0}, ConverterCulture=ru-RU}" FontSize="16" Margin="5"/>
+
+                <Label Content="Сумма оплаты:"/>
+                <TextBlock Text="{Binding Payment, StringFormat={}{0:C2}, ConverterCulture=ru-RU}" Foreground="{Binding Benefit, Converter={StaticResource benefitColorConverter}}" 
+                           FontSize="22" FontWeight="Bold" Margin="5"/>
+
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Window>
